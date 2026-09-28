@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "Cubase AI Linux",
+  "version": "1.0.0",
+  "validated": "2026-09-28",
+  "display": ":88",
+  "resolution": "1440x900x24",
+  "source_archive": "Cubase-AI-Linux-Theme-v1.0.0-source.tar.gz",
+  "source_archive_sha256": "e89dd499a60a640f95178eb1335977f692994075cf4250acd72f7b3d59bfc1c8",
+  "complete_local_archive_sha256": "2c3b40cb3f4e1aae8ff8309ae0458c7f70748cb6afce0b6db2cd670a96cb9b3d",
+  "wallpaper_sha256": "9556c4d44d7ca619d5099729cab5d105981cfc16cb84174ed583c82fe5d48dfc",
+  "branding_policy": "Original Cubase-inspired theme; no copied Steinberg proprietary assets"
+}
