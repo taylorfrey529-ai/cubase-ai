@@ -1,0 +1,84 @@
+name: Temporary AzerothCore bootstrap export
+
+on:
+  push:
+    branches:
+      - 'tmp/acore-bootstrap-20260928'
+
+permissions:
+  contents: read
+
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact AzerothCore source
+        uses: actions/checkout@v4
+        with:
+          repository: azerothcore/azerothcore-wotlk
+          ref: a13a617dbc58e96fbae2cba0dcd43f666681237d
+          path: acore
+          persist-credentials: false
+      - name: Package SQL bootstrap tree
+        run: |
+          set -euo pipefail
+          cd acore
+          tar -czf ../azerothcore-sql-a13a617d.tar.gz data/sql/base data/sql/updates
+          cd ..
+          sha256sum azerothcore-sql-a13a617d.tar.gz > azerothcore-sql-a13a617d.tar.gz.sha256
+          ls -lh azerothcore-sql-a13a617d.tar.gz
+      - name: Upload SQL
+        uses: actions/upload-artifact@v4
+        with:
+          name: azerothcore-sql-a13a617d
+          path: |
+            azerothcore-sql-a13a617d.tar.gz
+            azerothcore-sql-a13a617d.tar.gz.sha256
+          retention-days: 1
+          compression-level: 0
+
+  client-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify official AC Data v20
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-delay 3 -o Data.zip https://github.com/wowgaming/client-data/releases/download/v20.0/Data.zip
+          echo 'a3d4df635ae6c2c8f08052c32a79e0f806955150ad36b014a823dd08a32a4610  Data.zip' | sha256sum -c -
+          split -b 300M -d -a 2 Data.zip Data.zip.part-
+          sha256sum Data.zip.part-* > Data.zip.parts.sha256
+          ls -lh Data.zip.part-* Data.zip.parts.sha256
+      - name: Upload client part 00
+        uses: actions/upload-artifact@v4
+        with:
+          name: ac-data-v20-part-00
+          path: Data.zip.part-00
+          retention-days: 1
+          compression-level: 0
+      - name: Upload client part 01
+        uses: actions/upload-artifact@v4
+        with:
+          name: ac-data-v20-part-01
+          path: Data.zip.part-01
+          retention-days: 1
+          compression-level: 0
+      - name: Upload client part 02
+        uses: actions/upload-artifact@v4
+        with:
+          name: ac-data-v20-part-02
+          path: Data.zip.part-02
+          retention-days: 1
+          compression-level: 0
+      - name: Upload client part 03
+        uses: actions/upload-artifact@v4
+        with:
+          name: ac-data-v20-part-03
+          path: Data.zip.part-03
+          retention-days: 1
+          compression-level: 0
+      - name: Upload part checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: ac-data-v20-parts-sha256
+          path: Data.zip.parts.sha256
+          retention-days: 1
