@@ -1,23 +1,52 @@
-name: Temporary AzerothCore transport probe
+name: Temporary AzerothCore SQL staging
 
 on:
   push:
     branches:
       - 'tmp/acore-bootstrap-20260928'
+    paths:
+      - '.github/workflows/tmp-acore-bootstrap-export.yml'
 
 permissions:
   contents: write
 
 jobs:
-  probe:
+  stage-sql:
     runs-on: ubuntu-latest
     steps:
-      - name: Create temporary text release asset
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Checkout transport repository
+        uses: actions/checkout@v7
+        with:
+          ref: tmp/acore-bootstrap-20260928
+
+      - name: Checkout exact AzerothCore source
+        uses: actions/checkout@v7
+        with:
+          repository: azerothcore/azerothcore-wotlk
+          ref: a13a617dbc58e96fbae2cba0dcd43f666681237d
+          path: acore-src
+          persist-credentials: false
+
+      - name: Package and split exact SQL tree
         run: |
           set -euo pipefail
-          tag="tmp-acore-transport-probe"
-          printf 'azerothcore-transport-probe\n' > probe.txt
-          gh release delete "$tag" --repo "${GITHUB_REPOSITORY}" --cleanup-tag -y 2>/dev/null || true
-          gh release create "$tag" probe.txt             --repo "${GITHUB_REPOSITORY}"             --target "${GITHUB_SHA}"             --title "Temporary AzerothCore transport probe"             --notes "Temporary transport probe; safe to delete."
+          rm -rf tmp-acore-transport
+          mkdir -p tmp-acore-transport
+          tar -C acore-src -czf /tmp/azerothcore-sql-a13a617d.tar.gz data/sql/base data/sql/updates
+          sha256sum /tmp/azerothcore-sql-a13a617d.tar.gz | sed 's#/tmp/##' > tmp-acore-transport/SHA256SUMS.txt
+          base64 -w0 /tmp/azerothcore-sql-a13a617d.tar.gz | split -b 8000000 -d -a 3 - tmp-acore-transport/sql.b64.part-
+          {
+            echo "source_commit=a13a617dbc58e96fbae2cba0dcd43f666681237d"
+            echo "archive_bytes=$(stat -c %s /tmp/azerothcore-sql-a13a617d.tar.gz)"
+            echo "parts=$(find tmp-acore-transport -name 'sql.b64.part-*' | wc -l)"
+          } > tmp-acore-transport/MANIFEST.txt
+          ls -lh tmp-acore-transport
+
+      - name: Commit temporary transport chunks
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmp-acore-transport
+          git commit -m "tmp: stage AzerothCore SQL transport chunks"
+          git push origin HEAD:tmp/acore-bootstrap-20260928
