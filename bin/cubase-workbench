@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="${CUBASE_WORKBENCH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+SOURCE_ROOT="${CUBASE_SOURCE_ROOT:-/mnt/data}"
+case "${1:-status}" in
+  status)
+    echo "product=Cubase LE AI Elements 12.0.70"
+    echo "runtime=installed-graphics-resolved-activation-pending"
+    echo "network=host-egress-blocked"
+    ;;
+  verify-sources)
+    cd "$SOURCE_ROOT"
+    sha256sum -c "$ROOT/authority/SOURCES.sha256"
+    ;;
+  *) echo "usage: $0 {status|verify-sources}" >&2; exit 64;;
+esac

@@ -1,0 +1,10 @@
+Date: 2026-09-27
+Cubase LE AI Elements 12.0.70 main x64 MSI: SUCCESS (0)
+Steinberg Generic Lower Latency ASIO Driver 1.0.30: SUCCESS (0)
+VST Sound archives staged: 7
+Wine 11.17 portable new-WoW64: PASS
+Wine archive SHA-256: 5e3753d2a4a9122ed056217fa74dd13006a41b1110180d2a5cddb870f397babd
+Wine Mono 11.3.0 SHA-256: 54a1b0111c3fe4b785eae688af94d27e64995707ad648b6fee8000381b80d298
+wineboot: PASS
+64-bit PE smoke: PASS
+Historical first-launch graphics failure was later resolved.

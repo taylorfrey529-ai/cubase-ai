@@ -1,0 +1,1 @@
+{"name":"Cubase AI Workbench direct egress","dns":{"protocols":["udp","tcp"],"port":53},"https":{"protocol":"tcp","port":443,"mode":"hostname_sni_allowlist"},"minimum":["*.steinberg.net"],"expanded":["github.com","api.github.com","raw.githubusercontent.com","release-assets.githubusercontent.com","objects.githubusercontent.com","archive.ubuntu.com","security.ubuntu.com"]}

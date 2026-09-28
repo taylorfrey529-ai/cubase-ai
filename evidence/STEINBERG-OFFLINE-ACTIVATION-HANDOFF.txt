@@ -1,0 +1,6 @@
+Date: 2026-09-27
+Steinberg Activation Manager 1.9.0.1466 installed and rendered successfully under Wine.
+The Steinberg License Engine launched successfully.
+The workspace has no DNS/HTTPS route to Steinberg.
+Steinberg-supported offline request generation was exercised successfully.
+The request itself, account export, codes, credentials and generated license files are intentionally excluded from Git.

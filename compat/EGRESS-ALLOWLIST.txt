@@ -1,0 +1,17 @@
+signin.steinberg.net
+account.steinberg.net
+www.steinberg.net
+o.steinberg.net
+download.steinberg.net
+*.steinberg.net
+github.com
+api.github.com
+raw.githubusercontent.com
+release-assets.githubusercontent.com
+objects.githubusercontent.com
+*.githubusercontent.com
+archive.ubuntu.com
+security.ubuntu.com
+*.ubuntu.com
+aka.ms
+download.visualstudio.microsoft.com

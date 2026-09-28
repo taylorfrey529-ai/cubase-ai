@@ -1,0 +1,11 @@
+Date: 2026-09-27
+PASS Vulkan SDK 1.4.321.1
+PASS Mesa 25.2.8 llvmpipe
+PASS SPIR-V validation
+PASS X11 Vulkan presentation on :88
+PASS prior graphics2d 0x80004001/E_NOTIMPL failure no longer occurs through license-check boundary
+PASS Cubase reaches Checking Licenses without Wine debugger
+Current boundary: legitimate Steinberg license required.
+DirectComposition shim SHA-256: bdb62fa1b2b831ebcb513df45179b9780cea9cdf6e2e6977bb8d644eeb0d1642
+Original Cubase EXE SHA-256: bd127d3515547e6fbc09f3eb9db82f4fbdaf39989d9788384ace51b4af48586b
+Patched Cubase EXE SHA-256: 0d27f6aceb50ac7e03c3baf2b4e9576190fc5be272a34f00f60bab99b2cf4ed0

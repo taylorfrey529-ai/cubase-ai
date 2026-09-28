@@ -1,0 +1,6 @@
+Date: 2026-09-27
+Ubuntu target media: Ubuntu 24.04.4 amd64 netboot
+operating-system.zip SHA-256: 060c674c9855aee0cb1c14a0e895c8cecfe2fb001a8fee12904956c5951fbb30
+Golden Master workspace SHA-256: c67b69e513484e0a5870bd7f55a34a280b3b771b7a5b825cc9ef5bfb932bb31a
+Live desktop: X11 :88, 1440x900x24, Xvfb/Openbox, PASS.
+Boundary: restored workspace desktop layer, not a native Ubuntu guest/rootfs.

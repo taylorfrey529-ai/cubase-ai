@@ -1,0 +1,9 @@
+Date: 2026-09-27
+Default route: present
+Resolver: 168.63.129.16
+General DNS: FAIL
+Direct TCP/443: FAIL
+Proxy: none
+CAP_NET_ADMIN: unavailable
+Platform: NETWORK=caas_packages_only; START_PROXY=false; CUA_DD_MITMPROXY=false
+Conclusion: host must expose approved direct DNS/HTTPS or CONNECT/SOCKS proxy.

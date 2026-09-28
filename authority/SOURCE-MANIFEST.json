@@ -1,0 +1,53 @@
+{
+  "schema": 2,
+  "workbench": "Cubase AI Workbench",
+  "snapshot_date": "2026-09-27",
+  "product": {
+    "name": "Steinberg Cubase LE AI Elements",
+    "version": "12.0.70",
+    "installer_msi": "Cubase_LE_AI_Elements_12.msi"
+  },
+  "components": {
+    "asio_driver": {
+      "name": "Steinberg Generic Lower Latency ASIO Driver 64bit",
+      "version": "1.0.30"
+    },
+    "activation_manager": {
+      "name": "Steinberg Activation Manager",
+      "version": "1.9.0.1466"
+    },
+    "vst_sound_files": 7
+  },
+  "runtime": {
+    "wine": "11.17 portable new-WoW64",
+    "wine_archive_sha256": "5e3753d2a4a9122ed056217fa74dd13006a41b1110180d2a5cddb870f397babd",
+    "wine_staging_candidate": "11.18 staging amd64-wow64",
+    "wine_staging_sha256": "15f312effe798838d4877a37126509618b3f98759744b37aeda0c6f55875d99a",
+    "vulkan_sdk": "1.4.321.1",
+    "mesa": "25.2.8",
+    "vulkan_device": "llvmpipe",
+    "display": ":88"
+  },
+  "compatibility": {
+    "directcomposition_shim_sha256": "bdb62fa1b2b831ebcb513df45179b9780cea9cdf6e2e6977bb8d644eeb0d1642",
+    "cubase_original_exe_sha256": "bd127d3515547e6fbc09f3eb9db82f4fbdaf39989d9788384ace51b4af48586b",
+    "cubase_patched_exe_sha256": "0d27f6aceb50ac7e03c3baf2b4e9576190fc5be272a34f00f60bab99b2cf4ed0",
+    "wct_redirect": "CloseThreadWaitChainSession -> CloseEventLog",
+    "graphics_status": "resolved-through-license-check-boundary"
+  },
+  "activation": {
+    "state": "legitimate-license-required",
+    "activation_manager_installed": true,
+    "offline_request_generated": true,
+    "sensitive_activation_material_in_git": false
+  },
+  "network": {
+    "state": "host-egress-blocked",
+    "policy": "caas_packages_only",
+    "general_dns": false,
+    "direct_tcp_443": false,
+    "guest_cap_net_admin": false
+  },
+  "runtime_status": "installed-graphics-resolved-activation-pending",
+  "claims_policy": "Full Project Hub, plug-in hosting, and audio-engine operation remain unvalidated until a legitimate Cubase license is installed."
+}

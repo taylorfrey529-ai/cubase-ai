@@ -1,0 +1,12 @@
+cubase_network_mode=direct-allowlist
+resolver=168.63.129.16
+cap_net_admin=no
+proxy_configured=no
+DNS_FAIL signin.steinberg.net
+DNS_FAIL account.steinberg.net
+DNS_FAIL github.com
+DNS_FAIL archive.ubuntu.com
+HTTPS_FAIL https://signin.steinberg.net/ http=000
+HTTPS_FAIL https://github.com/ http=000
+HTTPS_FAIL https://archive.ubuntu.com/ http=000
+CUBASE_INTERNET=FAIL
