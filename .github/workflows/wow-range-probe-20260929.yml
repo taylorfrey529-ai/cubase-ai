@@ -1,4 +1,4 @@
-name: WoW official source throughput diagnostics 2026-09-29
+name: WoW torrent metadata bridge 2026-09-29
 
 on:
   push:
@@ -9,78 +9,20 @@ permissions:
   contents: read
 
 jobs:
-  torrent:
+  bridge:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - name: Probe official torrent for 60 seconds
+      - name: Emit verified torrent metadata
         shell: bash
         run: |
-          set -u
-          sudo apt-get -qq update
-          sudo apt-get -qq install -y aria2
+          set -euo pipefail
           curl --fail --location --max-time 60 \
             -A 'Mozilla/5.0' -e 'https://chromiecraft.com/en/downloads/' \
             -o client.torrent \
             'https://btground.dedyn.io/chmi/ChromieCraft_3.3.5a.zip.torrent'
-          sha256sum client.torrent > torrent.sha256
-          mkdir -p source
-          set +e
-          timeout 60s aria2c --dir=source --seed-time=0 --file-allocation=none \
-            --allow-overwrite=true --auto-file-renaming=false --check-integrity=true \
-            --bt-enable-lpd=false --enable-dht=true --enable-dht6=false \
-            --bt-stop-timeout=45 --summary-interval=10 \
-            client.torrent > aria2.log 2>&1
-          rc=$?
-          set -e
-          {
-            echo "aria2_rc=$rc"
-            echo "torrent_sha256=$(cut -d' ' -f1 torrent.sha256)"
-            find source -maxdepth 2 -type f -printf 'stat_bytes=%s path=%p\n'
-            du -B1 -a source 2>/dev/null | sort -nr | head -20
-            tail -120 aria2.log
-          } > torrent-probe.txt
-          cat torrent-probe.txt
-          exit 0
-      - name: Upload torrent probe
-        uses: actions/upload-artifact@v4
-        with:
-          name: wow-torrent-probe
-          path: torrent-probe.txt
-          retention-days: 1
-
-  mega:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - name: Probe official MEGA mirror for 60 seconds
-        shell: bash
-        env:
-          MEGA_URL: 'https://mega.nz/file/gs4kjBRD#CdoujnfW3cvR_uy3K_uco0HELKQ2RtbtK_LZLyuGF8Y'
-        run: |
-          set -u
-          sudo apt-get -qq update
-          sudo apt-get -qq install -y megatools
-          mkdir -p source
-          set +e
-          megals "$MEGA_URL" > megals.log 2>&1
-          list_rc=$?
-          timeout 60s megadl --path source "$MEGA_URL" > megadl.log 2>&1
-          dl_rc=$?
-          set -e
-          {
-            echo "megals_rc=$list_rc"
-            echo "megadl_rc=$dl_rc"
-            cat megals.log
-            find source -maxdepth 2 -type f -printf 'stat_bytes=%s path=%p\n'
-            du -B1 -a source 2>/dev/null | sort -nr | head -20
-            tail -120 megadl.log
-          } > mega-probe.txt
-          cat mega-probe.txt
-          exit 0
-      - name: Upload MEGA probe
-        uses: actions/upload-artifact@v4
-        with:
-          name: wow-mega-probe
-          path: mega-probe.txt
-          retention-days: 1
+          echo '58731d43da3e615fbeb489ebd7a9401a8b56eeed8b7baf72f6b57646c574f62e  client.torrent' | sha256sum -c -
+          echo TORRENT_B64_BEGIN
+          base64 -w0 client.torrent
+          echo
+          echo TORRENT_B64_END
