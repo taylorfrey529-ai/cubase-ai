@@ -1,0 +1,35 @@
+name: WoW client HTTP range probe 2026-09-29
+
+on:
+  push:
+    branches:
+      - chatgpt-wow-client-probe-20260929
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        url:
+          - https://btground.dedyn.io/chmi/ChromieCraft_3.3.5a.zip
+          - https://chmi.btground.dedyn.io/ChromieCraft_3.3.5a.zip
+          - https://usefulness.altervista.org/WoW/ChromieCraft_3.3.5a.zip
+    steps:
+      - name: Probe one byte
+        shell: bash
+        env:
+          URL: ${{ matrix.url }}
+        run: |
+          set -euo pipefail
+          curl --location --silent --show-error --max-time 45 --range 0-0 \
+            -A 'Mozilla/5.0' -e 'https://chromiecraft.com/en/downloads/' \
+            -D headers.txt -o byte.bin "$URL"
+          echo "URL=$URL"
+          echo "SIZE=$(stat -c %s byte.bin)"
+          grep -iE '^(HTTP/|content-range:|content-length:|accept-ranges:|location:)' headers.txt || true
+          test "$(stat -c %s byte.bin)" = 1
