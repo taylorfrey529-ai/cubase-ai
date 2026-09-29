@@ -1,0 +1,108 @@
+name: Temporary WoW client artifact bridge
+
+on:
+  push:
+    branches:
+      - chatgpt-wow-artifact-bridge-20260929
+
+permissions:
+  contents: read
+
+jobs:
+  bridge:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        idx:
+          - "000"
+          - "001"
+          - "002"
+          - "003"
+          - "004"
+          - "005"
+          - "006"
+          - "007"
+          - "008"
+          - "009"
+          - "010"
+          - "011"
+          - "012"
+          - "013"
+          - "014"
+          - "015"
+          - "016"
+          - "017"
+          - "018"
+          - "019"
+          - "020"
+          - "021"
+          - "022"
+          - "023"
+          - "024"
+          - "025"
+          - "026"
+          - "027"
+          - "028"
+          - "029"
+          - "030"
+          - "031"
+          - "032"
+          - "033"
+          - "034"
+          - "035"
+          - "036"
+          - "037"
+          - "038"
+          - "039"
+          - "040"
+          - "041"
+          - "042"
+          - "043"
+          - "044"
+          - "045"
+          - "046"
+          - "047"
+          - "048"
+          - "049"
+          - "050"
+          - "051"
+          - "052"
+          - "053"
+          - "054"
+          - "055"
+          - "056"
+          - "057"
+          - "058"
+          - "059"
+          - "060"
+          - "061"
+          - "062"
+          - "063"
+          - "064"
+          - "065"
+          - "066"
+          - "067"
+          - "068"
+          - "069"
+          - "070"
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TRANSFER_TAG: wow-client-transfer-20260929-r1
+    steps:
+      - name: Download verified release part
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="payload.part.${{ matrix.idx }}"
+          gh release download "$TRANSFER_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$name"
+          test -f "$name"
+      - name: Upload connector-sized artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-part-${{ matrix.idx }}
+          path: payload.part.${{ matrix.idx }}
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
