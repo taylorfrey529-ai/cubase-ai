@@ -1,4 +1,4 @@
-name: WoW client HTTP range probe 2026-09-29
+name: ChromieCraft official link discovery 2026-09-29
 
 on:
   push:
@@ -9,27 +9,13 @@ permissions:
   contents: read
 
 jobs:
-  probe:
+  links:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    strategy:
-      fail-fast: false
-      matrix:
-        url:
-          - https://btground.dedyn.io/chmi/ChromieCraft_3.3.5a.zip
-          - https://chmi.btground.dedyn.io/ChromieCraft_3.3.5a.zip
-          - https://usefulness.altervista.org/WoW/ChromieCraft_3.3.5a.zip
     steps:
-      - name: Probe one byte
+      - name: Read official downloads page
         shell: bash
-        env:
-          URL: ${{ matrix.url }}
         run: |
           set -euo pipefail
-          curl --location --silent --show-error --max-time 45 --range 0-0 \
-            -A 'Mozilla/5.0' -e 'https://chromiecraft.com/en/downloads/' \
-            -D headers.txt -o byte.bin "$URL"
-          echo "URL=$URL"
-          echo "SIZE=$(stat -c %s byte.bin)"
-          grep -iE '^(HTTP/|content-range:|content-length:|accept-ranges:|location:)' headers.txt || true
-          test "$(stat -c %s byte.bin)" = 1
+          curl -fL --retry 3 -A 'Mozilla/5.0' -o page.html 'https://chromiecraft.com/en/downloads/'
+          grep -Eo 'href="[^"]+"' page.html | grep -Ei 'ChromieCraft_3\.3\.5a|mega\.nz|magnet:|torrent' | sed -n '1,80p'
