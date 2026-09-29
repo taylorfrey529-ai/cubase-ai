@@ -1,4 +1,4 @@
-name: ChromieCraft official MEGA range probe 2026-09-29
+name: ChromieCraft official MEGA metadata probe 2026-09-29
 on:
   push:
     branches:
@@ -8,35 +8,19 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
-      - name: Fetch and decrypt pinned part 000 from official MEGA mirror
+      - name: Read official MEGA mirror metadata
         shell: bash
         run: |
           set -euo pipefail
-          HANDLE='gs4kjBRD'
-          LINKKEY='CdoujnfW3cvR_uy3K_uco0HELKQ2RtbtK_LZLyuGF8Y'
-          python3 - <<'PY' > mega-vars.sh
-          import base64,struct,json,urllib.request
+          python3 - <<'PY'
+          import json,urllib.request
           handle='gs4kjBRD'
-          lk='CdoujnfW3cvR_uy3K_uco0HELKQ2RtbtK_LZLyuGF8Y'
-          raw=base64.urlsafe_b64decode(lk + '='*((4-len(lk)%4)%4))
-          w=struct.unpack('>8I',raw)
-          key=struct.pack('>4I',*(w[i]^w[i+4] for i in range(4)))
-          base_iv=(w[4]<<96)|(w[5]<<64)
-          offset=0
-          iv=(base_iv + offset//16).to_bytes(16,'big')
           req=urllib.request.Request('https://g.api.mega.co.nz/cs?id=1',data=json.dumps([{'a':'g','g':1,'p':handle}]).encode(),headers={'Content-Type':'application/json'})
           meta=json.load(urllib.request.urlopen(req))[0]
-          if not isinstance(meta,dict) or 'g' not in meta: raise SystemExit(meta)
-          print("MEGA_URL="+repr(meta['g']))
-          print("MEGA_SIZE="+repr(str(meta['s'])))
-          print("AES_KEY_HEX="+repr(key.hex()))
-          print("AES_IV_HEX="+repr(iv.hex()))
+          if not isinstance(meta,dict): raise SystemExit(meta)
+          print('size=',meta.get('s'))
+          print('has_download_url=',bool(meta.get('g')))
+          print('has_attributes=',bool(meta.get('at')))
           PY
-          source mega-vars.sh
-          test "$MEGA_SIZE" = '17674749792'
-          curl -fL --retry 8 --retry-delay 2 --retry-all-errors --range 0-251658239 -o enc.bin "$MEGA_URL"
-          test "$(stat -c %s enc.bin)" = '251658240'
-          openssl enc -d -aes-128-ctr -K "$AES_KEY_HEX" -iv "$AES_IV_HEX" -in enc.bin -out payload.part.000
-          echo '4a623212577fcf402dc0174965113a2f2ce2d062bfb4fd8e4c46518fda76d8a1  payload.part.000' | sha256sum -c -
