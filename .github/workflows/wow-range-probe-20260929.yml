@@ -1,0 +1,27 @@
+name: WoW direct range probe 2026-09-29
+
+on:
+  push:
+    branches:
+      - chatgpt-wow-range-probe-20260929
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Probe official direct-download range
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://btground.dedyn.io/chmi/ChromieCraft_3.3.5a.zip'
+          curl --fail --location --connect-timeout 15 --max-time 120 \
+            --range '0-1048575' -D headers.txt \
+            -A 'Mozilla/5.0' -e 'https://chromiecraft.com/en/downloads/' \
+            -o sample.bin "$url"
+          echo SIZE="$(stat -c %s sample.bin)"
+          echo SHA256="$(sha256sum sample.bin | awk '{print $1}')"
+          grep -Ei '^(HTTP/|accept-ranges:|content-range:|content-length:|location:)' headers.txt || true
