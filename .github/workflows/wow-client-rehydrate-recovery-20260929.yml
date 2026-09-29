@@ -1,0 +1,1245 @@
+name: WoW client rehydrate recovery 2026-09-29
+
+on:
+  push:
+    branches:
+      - chatgpt-wow-client-recover-20260929
+
+permissions:
+  contents: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - name: Install downloader
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y aria2
+      - name: Download and verify pinned ChromieCraft source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p source
+          curl -fL --retry 8 --retry-delay 3 --retry-all-errors \
+            -A 'Mozilla/5.0' -e 'https://chromiecraft.com/en/downloads/' \
+            -o source/ChromieCraft_3.3.5a.zip.torrent \
+            'https://usefulness.altervista.org/WoW/ChromieCraft_3.3.5a.zip.torrent'
+          echo '58731d43da3e615fbeb489ebd7a9401a8b56eeed8b7baf72f6b57646c574f62e  source/ChromieCraft_3.3.5a.zip.torrent' | sha256sum -c -
+          aria2c --dir=source --seed-time=0 --file-allocation=none \
+            --allow-overwrite=true --auto-file-renaming=false --check-integrity=true \
+            --bt-enable-lpd=false --enable-dht=true --enable-dht6=false \
+            --bt-stop-timeout=1200 --summary-interval=60 \
+            source/ChromieCraft_3.3.5a.zip.torrent
+          test "$(stat -c %s source/ChromieCraft_3.3.5a.zip)" = '17674749792'
+          echo 'fed612104085999e8875f077a5ed1e055aac7faaab413a33fed6a23bc2339732  source/ChromieCraft_3.3.5a.zip' | sha256sum -c -
+      - name: Carve payload part 000
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.000 iflag=skip_bytes,count_bytes skip=0 count=251658240 status=none
+          test "$(stat -c %s payload.part.000)" = '251658240'
+      - name: Upload payload part 000
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-000
+          path: payload.part.000
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 000
+        shell: bash
+        run: rm -f payload.part.000
+      - name: Carve payload part 001
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.001 iflag=skip_bytes,count_bytes skip=251658240 count=251658240 status=none
+          test "$(stat -c %s payload.part.001)" = '251658240'
+      - name: Upload payload part 001
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-001
+          path: payload.part.001
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 001
+        shell: bash
+        run: rm -f payload.part.001
+      - name: Carve payload part 002
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.002 iflag=skip_bytes,count_bytes skip=503316480 count=251658240 status=none
+          test "$(stat -c %s payload.part.002)" = '251658240'
+      - name: Upload payload part 002
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-002
+          path: payload.part.002
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 002
+        shell: bash
+        run: rm -f payload.part.002
+      - name: Carve payload part 003
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.003 iflag=skip_bytes,count_bytes skip=754974720 count=251658240 status=none
+          test "$(stat -c %s payload.part.003)" = '251658240'
+      - name: Upload payload part 003
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-003
+          path: payload.part.003
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 003
+        shell: bash
+        run: rm -f payload.part.003
+      - name: Carve payload part 004
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.004 iflag=skip_bytes,count_bytes skip=1006632960 count=251658240 status=none
+          test "$(stat -c %s payload.part.004)" = '251658240'
+      - name: Upload payload part 004
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-004
+          path: payload.part.004
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 004
+        shell: bash
+        run: rm -f payload.part.004
+      - name: Carve payload part 005
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.005 iflag=skip_bytes,count_bytes skip=1258291200 count=251658240 status=none
+          test "$(stat -c %s payload.part.005)" = '251658240'
+      - name: Upload payload part 005
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-005
+          path: payload.part.005
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 005
+        shell: bash
+        run: rm -f payload.part.005
+      - name: Carve payload part 006
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.006 iflag=skip_bytes,count_bytes skip=1509949440 count=251658240 status=none
+          test "$(stat -c %s payload.part.006)" = '251658240'
+      - name: Upload payload part 006
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-006
+          path: payload.part.006
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 006
+        shell: bash
+        run: rm -f payload.part.006
+      - name: Carve payload part 007
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.007 iflag=skip_bytes,count_bytes skip=1761607680 count=251658240 status=none
+          test "$(stat -c %s payload.part.007)" = '251658240'
+      - name: Upload payload part 007
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-007
+          path: payload.part.007
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 007
+        shell: bash
+        run: rm -f payload.part.007
+      - name: Carve payload part 008
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.008 iflag=skip_bytes,count_bytes skip=2013265920 count=251658240 status=none
+          test "$(stat -c %s payload.part.008)" = '251658240'
+      - name: Upload payload part 008
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-008
+          path: payload.part.008
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 008
+        shell: bash
+        run: rm -f payload.part.008
+      - name: Carve payload part 009
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.009 iflag=skip_bytes,count_bytes skip=2264924160 count=251658240 status=none
+          test "$(stat -c %s payload.part.009)" = '251658240'
+      - name: Upload payload part 009
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-009
+          path: payload.part.009
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 009
+        shell: bash
+        run: rm -f payload.part.009
+      - name: Carve payload part 010
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.010 iflag=skip_bytes,count_bytes skip=2516582400 count=251658240 status=none
+          test "$(stat -c %s payload.part.010)" = '251658240'
+      - name: Upload payload part 010
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-010
+          path: payload.part.010
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 010
+        shell: bash
+        run: rm -f payload.part.010
+      - name: Carve payload part 011
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.011 iflag=skip_bytes,count_bytes skip=2768240640 count=251658240 status=none
+          test "$(stat -c %s payload.part.011)" = '251658240'
+      - name: Upload payload part 011
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-011
+          path: payload.part.011
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 011
+        shell: bash
+        run: rm -f payload.part.011
+      - name: Carve payload part 012
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.012 iflag=skip_bytes,count_bytes skip=3019898880 count=251658240 status=none
+          test "$(stat -c %s payload.part.012)" = '251658240'
+      - name: Upload payload part 012
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-012
+          path: payload.part.012
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 012
+        shell: bash
+        run: rm -f payload.part.012
+      - name: Carve payload part 013
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.013 iflag=skip_bytes,count_bytes skip=3271557120 count=251658240 status=none
+          test "$(stat -c %s payload.part.013)" = '251658240'
+      - name: Upload payload part 013
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-013
+          path: payload.part.013
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 013
+        shell: bash
+        run: rm -f payload.part.013
+      - name: Carve payload part 014
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.014 iflag=skip_bytes,count_bytes skip=3523215360 count=251658240 status=none
+          test "$(stat -c %s payload.part.014)" = '251658240'
+      - name: Upload payload part 014
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-014
+          path: payload.part.014
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 014
+        shell: bash
+        run: rm -f payload.part.014
+      - name: Carve payload part 015
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.015 iflag=skip_bytes,count_bytes skip=3774873600 count=251658240 status=none
+          test "$(stat -c %s payload.part.015)" = '251658240'
+      - name: Upload payload part 015
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-015
+          path: payload.part.015
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 015
+        shell: bash
+        run: rm -f payload.part.015
+      - name: Carve payload part 016
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.016 iflag=skip_bytes,count_bytes skip=4026531840 count=251658240 status=none
+          test "$(stat -c %s payload.part.016)" = '251658240'
+      - name: Upload payload part 016
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-016
+          path: payload.part.016
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 016
+        shell: bash
+        run: rm -f payload.part.016
+      - name: Carve payload part 017
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.017 iflag=skip_bytes,count_bytes skip=4278190080 count=251658240 status=none
+          test "$(stat -c %s payload.part.017)" = '251658240'
+      - name: Upload payload part 017
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-017
+          path: payload.part.017
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 017
+        shell: bash
+        run: rm -f payload.part.017
+      - name: Carve payload part 018
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.018 iflag=skip_bytes,count_bytes skip=4529848320 count=251658240 status=none
+          test "$(stat -c %s payload.part.018)" = '251658240'
+      - name: Upload payload part 018
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-018
+          path: payload.part.018
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 018
+        shell: bash
+        run: rm -f payload.part.018
+      - name: Carve payload part 019
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.019 iflag=skip_bytes,count_bytes skip=4781506560 count=251658240 status=none
+          test "$(stat -c %s payload.part.019)" = '251658240'
+      - name: Upload payload part 019
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-019
+          path: payload.part.019
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 019
+        shell: bash
+        run: rm -f payload.part.019
+      - name: Carve payload part 020
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.020 iflag=skip_bytes,count_bytes skip=5033164800 count=251658240 status=none
+          test "$(stat -c %s payload.part.020)" = '251658240'
+      - name: Upload payload part 020
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-020
+          path: payload.part.020
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 020
+        shell: bash
+        run: rm -f payload.part.020
+      - name: Carve payload part 021
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.021 iflag=skip_bytes,count_bytes skip=5284823040 count=251658240 status=none
+          test "$(stat -c %s payload.part.021)" = '251658240'
+      - name: Upload payload part 021
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-021
+          path: payload.part.021
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 021
+        shell: bash
+        run: rm -f payload.part.021
+      - name: Carve payload part 022
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.022 iflag=skip_bytes,count_bytes skip=5536481280 count=251658240 status=none
+          test "$(stat -c %s payload.part.022)" = '251658240'
+      - name: Upload payload part 022
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-022
+          path: payload.part.022
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 022
+        shell: bash
+        run: rm -f payload.part.022
+      - name: Carve payload part 023
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.023 iflag=skip_bytes,count_bytes skip=5788139520 count=251658240 status=none
+          test "$(stat -c %s payload.part.023)" = '251658240'
+      - name: Upload payload part 023
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-023
+          path: payload.part.023
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 023
+        shell: bash
+        run: rm -f payload.part.023
+      - name: Carve payload part 024
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.024 iflag=skip_bytes,count_bytes skip=6039797760 count=251658240 status=none
+          test "$(stat -c %s payload.part.024)" = '251658240'
+      - name: Upload payload part 024
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-024
+          path: payload.part.024
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 024
+        shell: bash
+        run: rm -f payload.part.024
+      - name: Carve payload part 025
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.025 iflag=skip_bytes,count_bytes skip=6291456000 count=251658240 status=none
+          test "$(stat -c %s payload.part.025)" = '251658240'
+      - name: Upload payload part 025
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-025
+          path: payload.part.025
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 025
+        shell: bash
+        run: rm -f payload.part.025
+      - name: Carve payload part 026
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.026 iflag=skip_bytes,count_bytes skip=6543114240 count=251658240 status=none
+          test "$(stat -c %s payload.part.026)" = '251658240'
+      - name: Upload payload part 026
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-026
+          path: payload.part.026
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 026
+        shell: bash
+        run: rm -f payload.part.026
+      - name: Carve payload part 027
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.027 iflag=skip_bytes,count_bytes skip=6794772480 count=251658240 status=none
+          test "$(stat -c %s payload.part.027)" = '251658240'
+      - name: Upload payload part 027
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-027
+          path: payload.part.027
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 027
+        shell: bash
+        run: rm -f payload.part.027
+      - name: Carve payload part 028
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.028 iflag=skip_bytes,count_bytes skip=7046430720 count=251658240 status=none
+          test "$(stat -c %s payload.part.028)" = '251658240'
+      - name: Upload payload part 028
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-028
+          path: payload.part.028
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 028
+        shell: bash
+        run: rm -f payload.part.028
+      - name: Carve payload part 029
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.029 iflag=skip_bytes,count_bytes skip=7298088960 count=251658240 status=none
+          test "$(stat -c %s payload.part.029)" = '251658240'
+      - name: Upload payload part 029
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-029
+          path: payload.part.029
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 029
+        shell: bash
+        run: rm -f payload.part.029
+      - name: Carve payload part 030
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.030 iflag=skip_bytes,count_bytes skip=7549747200 count=251658240 status=none
+          test "$(stat -c %s payload.part.030)" = '251658240'
+      - name: Upload payload part 030
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-030
+          path: payload.part.030
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 030
+        shell: bash
+        run: rm -f payload.part.030
+      - name: Carve payload part 031
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.031 iflag=skip_bytes,count_bytes skip=7801405440 count=251658240 status=none
+          test "$(stat -c %s payload.part.031)" = '251658240'
+      - name: Upload payload part 031
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-031
+          path: payload.part.031
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 031
+        shell: bash
+        run: rm -f payload.part.031
+      - name: Carve payload part 032
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.032 iflag=skip_bytes,count_bytes skip=8053063680 count=251658240 status=none
+          test "$(stat -c %s payload.part.032)" = '251658240'
+      - name: Upload payload part 032
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-032
+          path: payload.part.032
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 032
+        shell: bash
+        run: rm -f payload.part.032
+      - name: Carve payload part 033
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.033 iflag=skip_bytes,count_bytes skip=8304721920 count=251658240 status=none
+          test "$(stat -c %s payload.part.033)" = '251658240'
+      - name: Upload payload part 033
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-033
+          path: payload.part.033
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 033
+        shell: bash
+        run: rm -f payload.part.033
+      - name: Carve payload part 034
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.034 iflag=skip_bytes,count_bytes skip=8556380160 count=251658240 status=none
+          test "$(stat -c %s payload.part.034)" = '251658240'
+      - name: Upload payload part 034
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-034
+          path: payload.part.034
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 034
+        shell: bash
+        run: rm -f payload.part.034
+      - name: Carve payload part 035
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.035 iflag=skip_bytes,count_bytes skip=8808038400 count=251658240 status=none
+          test "$(stat -c %s payload.part.035)" = '251658240'
+      - name: Upload payload part 035
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-035
+          path: payload.part.035
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 035
+        shell: bash
+        run: rm -f payload.part.035
+      - name: Carve payload part 036
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.036 iflag=skip_bytes,count_bytes skip=9059696640 count=251658240 status=none
+          test "$(stat -c %s payload.part.036)" = '251658240'
+      - name: Upload payload part 036
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-036
+          path: payload.part.036
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 036
+        shell: bash
+        run: rm -f payload.part.036
+      - name: Carve payload part 037
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.037 iflag=skip_bytes,count_bytes skip=9311354880 count=251658240 status=none
+          test "$(stat -c %s payload.part.037)" = '251658240'
+      - name: Upload payload part 037
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-037
+          path: payload.part.037
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 037
+        shell: bash
+        run: rm -f payload.part.037
+      - name: Carve payload part 038
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.038 iflag=skip_bytes,count_bytes skip=9563013120 count=251658240 status=none
+          test "$(stat -c %s payload.part.038)" = '251658240'
+      - name: Upload payload part 038
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-038
+          path: payload.part.038
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 038
+        shell: bash
+        run: rm -f payload.part.038
+      - name: Carve payload part 039
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.039 iflag=skip_bytes,count_bytes skip=9814671360 count=251658240 status=none
+          test "$(stat -c %s payload.part.039)" = '251658240'
+      - name: Upload payload part 039
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-039
+          path: payload.part.039
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 039
+        shell: bash
+        run: rm -f payload.part.039
+      - name: Carve payload part 040
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.040 iflag=skip_bytes,count_bytes skip=10066329600 count=251658240 status=none
+          test "$(stat -c %s payload.part.040)" = '251658240'
+      - name: Upload payload part 040
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-040
+          path: payload.part.040
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 040
+        shell: bash
+        run: rm -f payload.part.040
+      - name: Carve payload part 041
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.041 iflag=skip_bytes,count_bytes skip=10317987840 count=251658240 status=none
+          test "$(stat -c %s payload.part.041)" = '251658240'
+      - name: Upload payload part 041
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-041
+          path: payload.part.041
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 041
+        shell: bash
+        run: rm -f payload.part.041
+      - name: Carve payload part 042
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.042 iflag=skip_bytes,count_bytes skip=10569646080 count=251658240 status=none
+          test "$(stat -c %s payload.part.042)" = '251658240'
+      - name: Upload payload part 042
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-042
+          path: payload.part.042
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 042
+        shell: bash
+        run: rm -f payload.part.042
+      - name: Carve payload part 043
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.043 iflag=skip_bytes,count_bytes skip=10821304320 count=251658240 status=none
+          test "$(stat -c %s payload.part.043)" = '251658240'
+      - name: Upload payload part 043
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-043
+          path: payload.part.043
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 043
+        shell: bash
+        run: rm -f payload.part.043
+      - name: Carve payload part 044
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.044 iflag=skip_bytes,count_bytes skip=11072962560 count=251658240 status=none
+          test "$(stat -c %s payload.part.044)" = '251658240'
+      - name: Upload payload part 044
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-044
+          path: payload.part.044
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 044
+        shell: bash
+        run: rm -f payload.part.044
+      - name: Carve payload part 045
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.045 iflag=skip_bytes,count_bytes skip=11324620800 count=251658240 status=none
+          test "$(stat -c %s payload.part.045)" = '251658240'
+      - name: Upload payload part 045
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-045
+          path: payload.part.045
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 045
+        shell: bash
+        run: rm -f payload.part.045
+      - name: Carve payload part 046
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.046 iflag=skip_bytes,count_bytes skip=11576279040 count=251658240 status=none
+          test "$(stat -c %s payload.part.046)" = '251658240'
+      - name: Upload payload part 046
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-046
+          path: payload.part.046
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 046
+        shell: bash
+        run: rm -f payload.part.046
+      - name: Carve payload part 047
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.047 iflag=skip_bytes,count_bytes skip=11827937280 count=251658240 status=none
+          test "$(stat -c %s payload.part.047)" = '251658240'
+      - name: Upload payload part 047
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-047
+          path: payload.part.047
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 047
+        shell: bash
+        run: rm -f payload.part.047
+      - name: Carve payload part 048
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.048 iflag=skip_bytes,count_bytes skip=12079595520 count=251658240 status=none
+          test "$(stat -c %s payload.part.048)" = '251658240'
+      - name: Upload payload part 048
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-048
+          path: payload.part.048
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 048
+        shell: bash
+        run: rm -f payload.part.048
+      - name: Carve payload part 049
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.049 iflag=skip_bytes,count_bytes skip=12331253760 count=251658240 status=none
+          test "$(stat -c %s payload.part.049)" = '251658240'
+      - name: Upload payload part 049
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-049
+          path: payload.part.049
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 049
+        shell: bash
+        run: rm -f payload.part.049
+      - name: Carve payload part 050
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.050 iflag=skip_bytes,count_bytes skip=12582912000 count=251658240 status=none
+          test "$(stat -c %s payload.part.050)" = '251658240'
+      - name: Upload payload part 050
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-050
+          path: payload.part.050
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 050
+        shell: bash
+        run: rm -f payload.part.050
+      - name: Carve payload part 051
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.051 iflag=skip_bytes,count_bytes skip=12834570240 count=251658240 status=none
+          test "$(stat -c %s payload.part.051)" = '251658240'
+      - name: Upload payload part 051
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-051
+          path: payload.part.051
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 051
+        shell: bash
+        run: rm -f payload.part.051
+      - name: Carve payload part 052
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.052 iflag=skip_bytes,count_bytes skip=13086228480 count=251658240 status=none
+          test "$(stat -c %s payload.part.052)" = '251658240'
+      - name: Upload payload part 052
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-052
+          path: payload.part.052
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 052
+        shell: bash
+        run: rm -f payload.part.052
+      - name: Carve payload part 053
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.053 iflag=skip_bytes,count_bytes skip=13337886720 count=251658240 status=none
+          test "$(stat -c %s payload.part.053)" = '251658240'
+      - name: Upload payload part 053
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-053
+          path: payload.part.053
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 053
+        shell: bash
+        run: rm -f payload.part.053
+      - name: Carve payload part 054
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.054 iflag=skip_bytes,count_bytes skip=13589544960 count=251658240 status=none
+          test "$(stat -c %s payload.part.054)" = '251658240'
+      - name: Upload payload part 054
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-054
+          path: payload.part.054
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 054
+        shell: bash
+        run: rm -f payload.part.054
+      - name: Carve payload part 055
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.055 iflag=skip_bytes,count_bytes skip=13841203200 count=251658240 status=none
+          test "$(stat -c %s payload.part.055)" = '251658240'
+      - name: Upload payload part 055
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-055
+          path: payload.part.055
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 055
+        shell: bash
+        run: rm -f payload.part.055
+      - name: Carve payload part 056
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.056 iflag=skip_bytes,count_bytes skip=14092861440 count=251658240 status=none
+          test "$(stat -c %s payload.part.056)" = '251658240'
+      - name: Upload payload part 056
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-056
+          path: payload.part.056
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 056
+        shell: bash
+        run: rm -f payload.part.056
+      - name: Carve payload part 057
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.057 iflag=skip_bytes,count_bytes skip=14344519680 count=251658240 status=none
+          test "$(stat -c %s payload.part.057)" = '251658240'
+      - name: Upload payload part 057
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-057
+          path: payload.part.057
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 057
+        shell: bash
+        run: rm -f payload.part.057
+      - name: Carve payload part 058
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.058 iflag=skip_bytes,count_bytes skip=14596177920 count=251658240 status=none
+          test "$(stat -c %s payload.part.058)" = '251658240'
+      - name: Upload payload part 058
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-058
+          path: payload.part.058
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 058
+        shell: bash
+        run: rm -f payload.part.058
+      - name: Carve payload part 059
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.059 iflag=skip_bytes,count_bytes skip=14847836160 count=251658240 status=none
+          test "$(stat -c %s payload.part.059)" = '251658240'
+      - name: Upload payload part 059
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-059
+          path: payload.part.059
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 059
+        shell: bash
+        run: rm -f payload.part.059
+      - name: Carve payload part 060
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.060 iflag=skip_bytes,count_bytes skip=15099494400 count=251658240 status=none
+          test "$(stat -c %s payload.part.060)" = '251658240'
+      - name: Upload payload part 060
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-060
+          path: payload.part.060
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 060
+        shell: bash
+        run: rm -f payload.part.060
+      - name: Carve payload part 061
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.061 iflag=skip_bytes,count_bytes skip=15351152640 count=251658240 status=none
+          test "$(stat -c %s payload.part.061)" = '251658240'
+      - name: Upload payload part 061
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-061
+          path: payload.part.061
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 061
+        shell: bash
+        run: rm -f payload.part.061
+      - name: Carve payload part 062
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.062 iflag=skip_bytes,count_bytes skip=15602810880 count=251658240 status=none
+          test "$(stat -c %s payload.part.062)" = '251658240'
+      - name: Upload payload part 062
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-062
+          path: payload.part.062
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 062
+        shell: bash
+        run: rm -f payload.part.062
+      - name: Carve payload part 063
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.063 iflag=skip_bytes,count_bytes skip=15854469120 count=251658240 status=none
+          test "$(stat -c %s payload.part.063)" = '251658240'
+      - name: Upload payload part 063
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-063
+          path: payload.part.063
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 063
+        shell: bash
+        run: rm -f payload.part.063
+      - name: Carve payload part 064
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.064 iflag=skip_bytes,count_bytes skip=16106127360 count=251658240 status=none
+          test "$(stat -c %s payload.part.064)" = '251658240'
+      - name: Upload payload part 064
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-064
+          path: payload.part.064
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 064
+        shell: bash
+        run: rm -f payload.part.064
+      - name: Carve payload part 065
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.065 iflag=skip_bytes,count_bytes skip=16357785600 count=251658240 status=none
+          test "$(stat -c %s payload.part.065)" = '251658240'
+      - name: Upload payload part 065
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-065
+          path: payload.part.065
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 065
+        shell: bash
+        run: rm -f payload.part.065
+      - name: Carve payload part 066
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.066 iflag=skip_bytes,count_bytes skip=16609443840 count=251658240 status=none
+          test "$(stat -c %s payload.part.066)" = '251658240'
+      - name: Upload payload part 066
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-066
+          path: payload.part.066
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 066
+        shell: bash
+        run: rm -f payload.part.066
+      - name: Carve payload part 067
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.067 iflag=skip_bytes,count_bytes skip=16861102080 count=251658240 status=none
+          test "$(stat -c %s payload.part.067)" = '251658240'
+      - name: Upload payload part 067
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-067
+          path: payload.part.067
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 067
+        shell: bash
+        run: rm -f payload.part.067
+      - name: Carve payload part 068
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.068 iflag=skip_bytes,count_bytes skip=17112760320 count=251658240 status=none
+          test "$(stat -c %s payload.part.068)" = '251658240'
+      - name: Upload payload part 068
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-068
+          path: payload.part.068
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 068
+        shell: bash
+        run: rm -f payload.part.068
+      - name: Carve payload part 069
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.069 iflag=skip_bytes,count_bytes skip=17364418560 count=251658240 status=none
+          test "$(stat -c %s payload.part.069)" = '251658240'
+      - name: Upload payload part 069
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-069
+          path: payload.part.069
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 069
+        shell: bash
+        run: rm -f payload.part.069
+      - name: Carve payload part 070
+        shell: bash
+        run: |
+          set -euo pipefail
+          dd if=source/ChromieCraft_3.3.5a.zip of=payload.part.070 iflag=skip_bytes,count_bytes skip=17616076800 count=58672992 status=none
+          test "$(stat -c %s payload.part.070)" = '58672992'
+      - name: Upload payload part 070
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-client-rehydrate-part-070
+          path: payload.part.070
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove payload part 070
+        shell: bash
+        run: rm -f payload.part.070
