@@ -1,21 +1,20 @@
-name: ChromieCraft official link discovery 2026-09-29
-
+name: WoW recovery runner capacity probe 2026-09-29
 on:
   push:
     branches:
       - chatgpt-wow-client-probe-20260929
-
 permissions:
   contents: read
-
 jobs:
-  links:
+  probe:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Read official downloads page
+      - name: Capacity and tools
         shell: bash
         run: |
           set -euo pipefail
-          curl -fL --retry 3 -A 'Mozilla/5.0' -o page.html 'https://chromiecraft.com/en/downloads/'
-          grep -Eo 'href="[^"]+"' page.html | grep -Ei 'ChromieCraft_3\.3\.5a|mega\.nz|magnet:|torrent' | sed -n '1,80p'
+          df -h /
+          df -B1 /
+          command -v aria2c || true
+          apt-cache policy megatools | sed -n '1,20p' || true
