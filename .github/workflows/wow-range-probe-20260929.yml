@@ -1,4 +1,4 @@
-name: WoW direct range probe 2026-09-29
+name: WoW published source probe 2026-09-29
 
 on:
   push:
@@ -13,15 +13,38 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Probe official direct-download range
+      - name: Extract published client links
         shell: bash
         run: |
           set -euo pipefail
-          url='https://btground.dedyn.io/chmi/ChromieCraft_3.3.5a.zip'
-          curl --fail --location --connect-timeout 15 --max-time 120 \
-            --range '0-1048575' -D headers.txt \
-            -A 'Mozilla/5.0' -e 'https://chromiecraft.com/en/downloads/' \
-            -o sample.bin "$url"
-          echo SIZE="$(stat -c %s sample.bin)"
-          echo SHA256="$(sha256sum sample.bin | awk '{print $1}')"
-          grep -Ei '^(HTTP/|accept-ranges:|content-range:|content-length:|location:)' headers.txt || true
+          curl --fail --location --max-time 60 \
+            -A 'Mozilla/5.0' -o downloads.html \
+            'https://chromiecraft.com/en/downloads/'
+          python3 - <<'PY'
+          import re
+          text=open('downloads.html',encoding='utf-8',errors='replace').read()
+          for url in sorted(set(re.findall(r'https?://[^"\'<> ]+', text))):
+              if any(x in url for x in ('mega.nz','btground.dedyn.io','usefulness.altervista.org')):
+                  print(url.replace('&amp;','&'))
+          PY
+      - name: Probe published torrent mirrors
+        shell: bash
+        run: |
+          set +e
+          for url in \
+            'https://btground.dedyn.io/chmi/ChromieCraft_3.3.5a.zip.torrent' \
+            'https://usefulness.altervista.org/WoW/ChromieCraft_3.3.5a.zip.torrent'
+          do
+            echo "=== $url ==="
+            rm -f torrent.bin headers.txt
+            curl --location --connect-timeout 15 --max-time 60 \
+              -A 'Mozilla/5.0' -e 'https://chromiecraft.com/en/downloads/' \
+              -D headers.txt -o torrent.bin "$url"
+            rc=$?
+            echo "curl_rc=$rc"
+            if [ -f torrent.bin ]; then
+              echo "size=$(stat -c %s torrent.bin)"
+              echo "sha256=$(sha256sum torrent.bin | awk '{print $1}')"
+            fi
+            grep -Ei '^(HTTP/|content-length:|location:|content-type:)' headers.txt || true
+          done
